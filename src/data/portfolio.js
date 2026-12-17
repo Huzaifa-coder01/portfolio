@@ -32,7 +32,7 @@ export const experience = [
       'Collaborating with cross-functional teams to design and ship features from requirements through production deployment.',
     ],
     stack: ['MongoDB', 'Express.js', 'React', 'Node.js', 'MUI', 'REST APIs'],
-    shipped: ['Tempy', 'Nom Nom Babies', 'Odd Jobs', 'Spiltz'],
+    shipped: ['Tempy Hub', 'SWUPP', 'Nom Nom Babies', 'Odd Jobs', 'Spiltz'],
   },
   {
     role: 'Web Developer',
@@ -60,20 +60,42 @@ export const experience = [
 
 export const projects = [
   {
-    name: 'Tempy',
-    subtitle: 'Multi-Role Job & Staffing Platform',
+    name: 'Tempy Hub',
+    subtitle: 'Multi-Tenant SaaS Platform for Care Homes',
     role: 'Backend Developer',
     org: 'GlowingSoft Technologies',
-    category: 'Full Stack',
+    category: 'Backend',
     featured: true,
     description:
-      'Backend for a platform connecting customers with suppliers, companies, agencies, and nurses across individual and company-based accounts — 7 distinct roles in total.',
+      'A single Node.js/Express API serving 7 clients (a reception kiosk, resident, family, staff and site-manager apps, and owner/manager web portals) for care-home groups. Each organization’s data is kept separate, and access is controlled by role and per-module subscriptions.',
     points: [
-      'Designed and implemented role-based access control and business logic covering multiple user types and workflows.',
-      'Built complex job bidding, assignment, acceptance/rejection, and booking workflows, including customer-to-supplier bidding and nurse-specific direct-booking logic.',
-      'Implemented company/agency assignment flows with reassignment of rejected jobs, ensuring bookings are created only after all required approvals.',
+      'Integrated TrustID for DBS checks and Right to Work verification in staff onboarding.',
+      'Built a QR-paired reception kiosk for visitor and contractor check-in, staff clock-in with OTP verification, visit policies and live on-site lists.',
+      'Developed resident management: admission and discharge, care levels, in/out tracking with overdue-return alerts, restricted contacts, visitor passcodes and evacuation plans (PEEP).',
+      'Built family engagement: private resident timelines, a moderated community wall, staff-approved photo uploads, visit booking, and automated monthly gazettes and newsletters as Puppeteer PDFs.',
+      'Built site-manager tools: rotas and shift claims, attendance, leave approvals, announcements with acknowledgement tracking, and fire-drill roll calls.',
+      'Added real-time updates over Socket.IO, scheduled jobs with Redis locks, and push, email and SMS notifications.',
     ],
-    stack: ['Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'RBAC'],
+    stack: ['Node.js', 'Express.js', 'MongoDB', 'Redis', 'Socket.IO', 'TrustID', 'AWS S3/SES', 'Firebase', 'Puppeteer', 'GitHub Actions'],
+  },
+  {
+    name: 'SWUPP',
+    subtitle: 'On-Demand Home-Cleaning Marketplace (Amsterdam)',
+    role: 'Backend Developer',
+    org: 'GlowingSoft Technologies',
+    category: 'Backend',
+    featured: true,
+    description:
+      'Backend for a Dutch marketplace where customers book home cleans and vetted independent cleaners take the jobs. It is a REST API plus real-time sockets serving a customer app, a cleaner app (one app with role switching) and an admin/staff web panel.',
+    points: [
+      'Built a round-based matching engine (distance radius, availability, live GPS) and a 13-state booking lifecycle with guarded, recorded status transitions.',
+      'Implemented Stripe payments: card holds captured only when the customer confirms the clean, iDEAL/Wero, saved cards, webhooks, tiered refund approvals, and weekly or urgent cleaner payouts through Stripe Connect.',
+      'Delivered real-time features over Socket.IO with a Redis adapter: live booking status, cleaner GPS tracking, job chat, and a role-filtered admin change feed.',
+      'Built secure authentication: OTP verification, Google/Apple sign-in, rotating refresh tokens, login lockout and session revocation.',
+      'Built the admin panel APIs: live job board and map, refund desk, document verification, audit logs, and financial reports exported as CSV/Excel.',
+      'Wrote 564 automated tests, Swagger docs for 148 endpoints, and CI/CD with blue-green zero-downtime deployments.',
+    ],
+    stack: ['Node.js', 'Express.js', 'MongoDB', 'Redis', 'Socket.IO', 'Stripe', 'AWS S3/SES', 'Firebase', 'Nginx', 'GitHub Actions'],
   },
   {
     name: 'Nom Nom Babies',
@@ -92,7 +114,7 @@ export const projects = [
     stack: ['MongoDB', 'Express.js', 'React', 'Node.js', 'MUI'],
   },
   {
-    name: 'E-Health Care',
+    name: 'PulseConnect',
     subtitle: 'Final Year Project — Patient, Doctor & Hospital Platform',
     role: 'Full-Stack Developer',
     org: 'Riphah International University',

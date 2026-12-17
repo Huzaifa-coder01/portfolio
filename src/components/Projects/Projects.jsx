@@ -3,7 +3,7 @@ import './Projects.css'
 import { projects } from '../../data/portfolio'
 import { ArrowIcon, GithubIcon } from '../Icons'
 
-const FILTERS = ['All', 'Full Stack', 'Frontend', 'Websites', 'Personal']
+const FILTERS = ['All', 'Backend', 'Full Stack', 'Frontend', 'Websites', 'Personal']
 
 function Projects() {
   const [filter, setFilter] = useState('All')
