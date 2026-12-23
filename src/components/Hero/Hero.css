@@ -14,6 +14,12 @@
   align-items: center;
 }
 
+/* Let grid columns shrink below their content's width; long code lines scroll
+   inside .code-body instead of widening the whole hero on small screens. */
+.hero-inner > * {
+  min-width: 0;
+}
+
 /* ---------- Copy ---------- */
 
 .hero-badge {

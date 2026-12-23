@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Huzaifa Nadeem',
-  title: 'Associate Software Engineer',
-  tagline: 'MERN Stack Developer',
+  title: 'Jr. Software Engineer',
+  tagline: 'Node.js Backend Developer',
   location: 'Pakistan',
   phone: '+92 316 0735200',
   phoneHref: '+923160735200',
@@ -11,7 +11,7 @@ export const profile = {
   summary:
     'Software Engineer with hands-on experience in full-stack development, specializing in the MERN stack (MongoDB, Express.js, React.js, Node.js). Skilled in building responsive web applications, developing and integrating RESTful APIs, designing scalable database schemas, and implementing complex, role-based business logic.',
   summaryExtra:
-    'Proven track record delivering admin panels, backend services, and production features across multiple live products — from multi-role job & staffing platforms to consumer mobile app backends.',
+    'Proven track record delivering admin panels, backend services, and production features across multiple live products — from a multi-tenant care-home SaaS platform and an on-demand cleaning marketplace to consumer mobile app backends.',
   stats: [
     { value: '2+', label: 'Years' },
     { value: '12+', label: 'Projects' },
@@ -66,6 +66,12 @@ export const projects = [
     org: 'GlowingSoft Technologies',
     category: 'Backend',
     featured: true,
+    spotlight: true,
+    metrics: [
+      { value: '7', label: 'Client apps on one API' },
+      { value: '5', label: 'Separate login types' },
+      { value: 'TrustID', label: 'DBS & Right to Work checks' },
+    ],
     description:
       'A single Node.js/Express API serving 7 clients (a reception kiosk, resident, family, staff and site-manager apps, and owner/manager web portals) for care-home groups. Each organization’s data is kept separate, and access is controlled by role and per-module subscriptions.',
     points: [
@@ -85,6 +91,12 @@ export const projects = [
     org: 'GlowingSoft Technologies',
     category: 'Backend',
     featured: true,
+    spotlight: true,
+    metrics: [
+      { value: '148', label: 'Documented API endpoints' },
+      { value: '564', label: 'Automated tests' },
+      { value: '13', label: 'Booking lifecycle states' },
+    ],
     description:
       'Backend for a Dutch marketplace where customers book home cleans and vetted independent cleaners take the jobs. It is a REST API plus real-time sockets serving a customer app, a cleaner app (one app with role switching) and an admin/staff web panel.',
     points: [
