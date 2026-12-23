@@ -9,7 +9,7 @@ const strengths = [
   },
   {
     title: 'Complex Business Logic',
-    text: 'Multi-role platforms, bidding and booking flows, approval chains, and role-based access control across many user types.',
+    text: 'Multi-tenant SaaS, booking and matching engines, payment and approval flows, and role-based access control across many user types.',
   },
   {
     title: 'API Design & Integration',

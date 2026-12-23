@@ -9,7 +9,13 @@ import {
   LocationIcon,
 } from '../Icons'
 
-const highlights = ['MERN Stack', 'REST APIs', 'Role-Based Systems', 'Admin Panels']
+const highlights = [
+  'Node.js & Express',
+  'Multi-Tenant SaaS',
+  'Real-Time (Socket.IO)',
+  'Stripe Payments',
+  'MongoDB & Redis',
+]
 
 function Hero() {
   return (
@@ -30,10 +36,10 @@ function Hero() {
           </h2>
 
           <p className="hero-text">
-            I build full-stack web applications end to end — responsive React
-            interfaces, RESTful APIs, scalable MongoDB schemas, and the complex
-            role-based business logic that ties them together. Currently shipping
-            production features at GlowingSoft Technologies.
+            I build the backends behind real products: multi-tenant SaaS, booking
+            and matching engines, Stripe payments and payouts, and real-time
+            features over Socket.IO, with React admin panels on top when needed.
+            Currently shipping production systems at GlowingSoft Technologies.
           </p>
 
           <ul className="hero-highlights">
@@ -99,25 +105,30 @@ function Hero() {
                 <span className="c-var">huzaifa</span> = {'{'}
                 {'\n  '}
                 <span className="c-prop">role</span>:{' '}
-                <span className="c-str">&apos;Associate Software Engineer&apos;</span>,
+                <span className="c-str">&apos;{profile.title}&apos;</span>,
                 {'\n  '}
-                <span className="c-prop">stack</span>: [
-                <span className="c-str">&apos;Mongo&apos;</span>,{' '}
+                <span className="c-prop">backend</span>: [
+                <span className="c-str">&apos;Node.js&apos;</span>,{' '}
                 <span className="c-str">&apos;Express&apos;</span>,{' '}
-                <span className="c-str">&apos;React&apos;</span>,{' '}
-                <span className="c-str">&apos;Node&apos;</span>],
+                <span className="c-str">&apos;MongoDB&apos;</span>,{' '}
+                <span className="c-str">&apos;Redis&apos;</span>],
                 {'\n  '}
-                <span className="c-prop">focus</span>: [
+                <span className="c-prop">realtime</span>: [
+                <span className="c-str">&apos;Socket.IO&apos;</span>,{' '}
+                <span className="c-str">&apos;node-cron&apos;</span>],
+                {'\n  '}
+                <span className="c-prop">integrations</span>: [
                 {'\n    '}
-                <span className="c-str">&apos;RESTful API design&apos;</span>,
+                <span className="c-str">&apos;Stripe Connect&apos;</span>,{' '}
+                <span className="c-str">&apos;TrustID&apos;</span>,
                 {'\n    '}
-                <span className="c-str">&apos;Role-based access control&apos;</span>,
-                {'\n    '}
-                <span className="c-str">&apos;Scalable DB schemas&apos;</span>,
+                <span className="c-str">&apos;AWS S3/SES&apos;</span>,{' '}
+                <span className="c-str">&apos;Firebase&apos;</span>,
                 {'\n  '}],
                 {'\n  '}
-                <span className="c-prop">shipping</span>:{' '}
-                <span className="c-key">true</span>,
+                <span className="c-prop">shipping</span>: [
+                <span className="c-str">&apos;Tempy Hub&apos;</span>,{' '}
+                <span className="c-str">&apos;SWUPP&apos;</span>],
                 {'\n'}
                 {'}'}
               </code>

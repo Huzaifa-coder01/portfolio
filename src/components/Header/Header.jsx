@@ -14,26 +14,41 @@ function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Highlight the nav item for the section currently in view.
+  // Highlight the nav item for the section currently in view: the last section
+  // whose top has passed a line 35% down the viewport. Works for sections of any
+  // height (an intersection-ratio check misses sections taller than the screen).
   useEffect(() => {
     const sections = navLinks
       .map(({ href }) => document.querySelector(href))
       .filter(Boolean)
+    if (!sections.length) return
 
-    if (!sections.length || typeof IntersectionObserver === 'undefined') return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const line = window.innerHeight * 0.35
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+      let current = sections[0]
+      if (atBottom) current = sections[sections.length - 1]
+      else
+        sections.forEach((section) => {
+          if (section.getBoundingClientRect().top <= line) current = section
+        })
+      setActive(`#${current.id}`)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible) setActive(`#${visible.target.id}`)
-      },
-      { rootMargin: '-30% 0px -55% 0px', threshold: [0.1, 0.4, 0.7] }
-    )
-
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
   // Lock body scroll while the mobile menu is open.
